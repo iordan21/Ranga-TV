@@ -9,7 +9,7 @@ plugins {
     id("org.jetbrains.compose") version "1.9.3"
 }
 
-val appVersion = "1.3.1"
+val appVersion = "1.4.0"
 
 kotlin {
     jvmToolchain(21)
