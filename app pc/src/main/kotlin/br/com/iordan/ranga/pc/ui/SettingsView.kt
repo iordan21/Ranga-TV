@@ -188,6 +188,32 @@ fun SettingsView(
             }
         }
 
+        Group("Discord", "Com o Discord de PC aberto, o perfil mostra \"Assistindo Ranga TV\". Os canais grátis aparecem pelo nome.") {
+            Button(
+                onClick = { app.settings.setDiscordPresence(!settings.discordPresence) },
+                modifier = Modifier.width(360.dp),
+                colors = if (settings.discordPresence) ButtonDefaults.buttonColors()
+                else ButtonDefaults.outlinedButtonColors(),
+            ) {
+                Text(t(if (settings.discordPresence) "Mostrar no Discord: ligado" else "Mostrar no Discord: desligado"))
+            }
+            if (settings.discordPresence) {
+                Button(
+                    onClick = { app.settings.setDiscordListNames(!settings.discordListNames) },
+                    modifier = Modifier.width(360.dp),
+                    colors = if (settings.discordListNames) ButtonDefaults.buttonColors()
+                    else ButtonDefaults.outlinedButtonColors(),
+                ) {
+                    Text(t(if (settings.discordListNames) "Nome dos canais da sua lista: aparece" else "Nome dos canais da sua lista: escondido"))
+                }
+                Text(
+                    text = t("Escondido, a sua lista aparece só como \"TV ao vivo\" ou \"Filme ou série\"."),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+
         Group("Dados", if (loggedIn) "Sair apaga só a credencial. Favoritos e histórico ficam." else null) {
             Text(
                 text = t("Arquivo: %s", br.com.iordan.ranga.pc.Settings.defaultFile()),

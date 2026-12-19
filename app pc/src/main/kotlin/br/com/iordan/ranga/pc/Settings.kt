@@ -33,6 +33,10 @@ data class SettingsData(
     val resume: List<ResumeEntry> = emptyList(),
     /** "pt", "en", "ru" ou "es"; null: o do Windows (ui/Lingua.kt). */
     val language: String? = null,
+    /** O que está passando no status do Discord (DiscordPresence). */
+    val discordPresence: Boolean = true,
+    /** Mostrar lá o nome dos canais da lista IPTV (os grátis sempre mostram). */
+    val discordListNames: Boolean = false,
 ) {
     val favoriteKeys: Set<String> get() = favorites.map { it.key }.toSet()
 
@@ -104,6 +108,10 @@ class Settings(private val file: Path = defaultFile()) {
 
     fun setLanguage(code: String) = mutate { it.copy(language = code) }
 
+    fun setDiscordPresence(on: Boolean) = mutate { it.copy(discordPresence = on) }
+
+    fun setDiscordListNames(on: Boolean) = mutate { it.copy(discordListNames = on) }
+
     fun resumeMsFor(key: String): Long =
         _state.value.resume.firstOrNull { it.key == key }?.positionMs ?: 0L
 
@@ -133,6 +141,8 @@ class Settings(private val file: Path = defaultFile()) {
             favorites = PrefsCodec.decodeFavorites(root["favorites"]?.toString()),
             resume = PrefsCodec.decodeResume(root["resume"]?.toString()),
             language = root.str("language"),
+            discordPresence = root.str("discordPresence") != "false",
+            discordListNames = root.str("discordListNames") == "true",
         )
     }
 
@@ -148,6 +158,8 @@ class Settings(private val file: Path = defaultFile()) {
                 put("userAgent", data.userAgent)
                 put("videoMode", data.videoMode.name)
                 data.language?.let { put("language", it) }
+                put("discordPresence", data.discordPresence)
+                put("discordListNames", data.discordListNames)
                 // Reaproveito o codec do core e re-parseio para JsonElement, em
                 // vez de enfiar a string escapada. Custa microssegundos e deixa
                 // o settings.json legível se você abrir no Bloco de Notas.

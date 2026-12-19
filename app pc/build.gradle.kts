@@ -382,6 +382,15 @@ tasks.register<JavaExec>("vlcSmoke") {
     }
 }
 
+/** `./gradlew discordSmoke` — ver o cabeçalho de DiscordSmoke.kt. */
+tasks.register<JavaExec>("discordSmoke") {
+    group = "verification"
+    description = "Manda um status de teste ao Discord de PC aberto."
+    mainClass.set("br.com.iordan.ranga.pc.DiscordSmokeKt")
+    defaultCharacterEncoding = "UTF-8"
+    classpath = sourceSets["test"].runtimeClasspath
+}
+
 /** `./gradlew overlaySmoke` — ver o cabeçalho de OverlayRenderSmoke.kt. */
 tasks.register<JavaExec>("overlaySmoke") {
     group = "verification"

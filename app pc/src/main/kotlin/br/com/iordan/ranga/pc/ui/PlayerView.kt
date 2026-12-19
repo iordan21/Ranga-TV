@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import br.com.iordan.ranga.data.Playable
 import br.com.iordan.ranga.data.ResumeEntry
 import br.com.iordan.ranga.pc.AppState
+import br.com.iordan.ranga.pc.DiscordPresence
 import br.com.iordan.ranga.pc.player.PlaybackFailure
 import br.com.iordan.ranga.pc.player.PlaybackState
 import br.com.iordan.ranga.pc.player.PlayerController
@@ -174,6 +175,30 @@ fun PlayerView(
             fallbackUrl = item.fallbackUrl,
         )
     }
+
+    // O status do Discord (DiscordPresence): o que está passando, enquanto não
+    // estiver pausado nem com erro. Só nas mudanças — o relógio o Discord anda.
+    val showing = playback.failure == null && (playback.playing || playback.buffering)
+    // A duração só conta em filme e série: canal ao vivo recebe do painel uma
+    // duração falsa logo depois de abrir, e mandaria o status duas vezes.
+    LaunchedEffect(index, showing, current?.isLive == false && playback.durationMs > 0) {
+        val item = queue.getOrNull(index)
+        DiscordPresence.update(
+            if (item == null || !showing) null else DiscordPresence.Watching(
+                key = item.key,
+                title = item.title,
+                subtitle = item.subtitle,
+                logo = item.logo,
+                isLive = item.isLive,
+                sinceMs = System.currentTimeMillis() - (if (item.isLive) 0 else playback.positionMs),
+                durationMs = if (item.isLive) 0 else playback.durationMs,
+                genericLive = t("TV ao vivo"),
+                genericVod = t("Filme ou série"),
+            ),
+        )
+    }
+    DisposableEffect(Unit) { onDispose { DiscordPresence.update(null) } }
+    LaunchedEffect(settings.discordPresence, settings.discordListNames) { DiscordPresence.refresh() }
 
     // Erro em tela cheia sai da tela cheia — só no modo acelerado, onde a
     // mensagem mora numa faixa de três pixels abaixo do vídeo que ninguém lê.

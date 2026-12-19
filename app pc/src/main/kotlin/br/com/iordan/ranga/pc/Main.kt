@@ -89,7 +89,15 @@ fun main(args: Array<String>) {
             height = 820.dp,
             placement = if (options.fullscreen && options.monitor == null) WindowPlacement.Fullscreen else WindowPlacement.Floating,
         )
-        val app = remember { AppState().also { br.com.iordan.ranga.pc.ui.Lingua.init(options.language, it.settings.current.language) } }
+        val app = remember {
+            AppState().also {
+                br.com.iordan.ranga.pc.ui.Lingua.init(options.language, it.settings.current.language)
+                DiscordPresence.start(
+                    enabled = { it.settings.current.discordPresence },
+                    showListNames = { it.settings.current.discordListNames },
+                )
+            }
+        }
 
         Window(
             onCloseRequest = ::exitApplication,

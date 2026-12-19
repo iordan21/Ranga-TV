@@ -197,6 +197,22 @@ object Idioma {
         "Vence em" to arrayOf("Expires on", "Действует до", "Vence el"),
         "Conexões" to arrayOf("Connections", "Подключения", "Conexiones"),
         "%s de %s em uso" to arrayOf("%s of %s in use", "%s из %s используется", "%s de %s en uso"),
+        "TV ao vivo" to arrayOf("Live TV", "Прямой эфир", "TV en vivo"),
+        "Filme ou série" to arrayOf("Movie or series", "Фильм или сериал", "Película o serie"),
+        "Com o Discord de PC aberto, o perfil mostra \"Assistindo Ranga TV\". Os canais grátis aparecem pelo nome." to arrayOf(
+            "With Discord for PC open, your profile shows \"Watching Ranga TV\". Free channels show by name.",
+            "Когда открыт Discord для ПК, в профиле видно «Смотрит Ranga TV». Бесплатные каналы показываются по названию.",
+            "Con Discord para PC abierto, el perfil muestra \"Viendo Ranga TV\". Los canales gratis aparecen por su nombre.",
+        ),
+        "Mostrar no Discord: ligado" to arrayOf("Show on Discord: on", "Показывать в Discord: вкл.", "Mostrar en Discord: activado"),
+        "Mostrar no Discord: desligado" to arrayOf("Show on Discord: off", "Показывать в Discord: выкл.", "Mostrar en Discord: desactivado"),
+        "Nome dos canais da sua lista: aparece" to arrayOf("Your list's channel names: shown", "Названия каналов из вашего списка: видны", "Nombre de los canales de tu lista: visible"),
+        "Nome dos canais da sua lista: escondido" to arrayOf("Your list's channel names: hidden", "Названия каналов из вашего списка: скрыты", "Nombre de los canales de tu lista: oculto"),
+        "Escondido, a sua lista aparece só como \"TV ao vivo\" ou \"Filme ou série\"." to arrayOf(
+            "When hidden, your list shows only as \"Live TV\" or \"Movie or series\".",
+            "Если скрыто, ваш список виден только как «Прямой эфир» или «Фильм или сериал».",
+            "Oculto, tu lista aparece solo como \"TV en vivo\" o \"Película o serie\".",
+        ),
         "Formato do canal ao vivo" to arrayOf("Live channel format", "Формат прямого эфира", "Formato del canal en vivo"),
         "Qual o app tenta primeiro." to arrayOf("Which one the app tries first.", "Какой приложение пробует первым.", "Cuál intenta primero la app."),
         "Se o catálogo abre mas nenhum vídeo toca, troque aqui." to arrayOf(
